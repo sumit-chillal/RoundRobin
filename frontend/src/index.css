@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --rr-accent: #00BFA6;
+  --rr-accent-teal: #14B8A6;
+  --rr-accent-sky: #0EA5E9;
+  --rr-ink: #0F172A;
+  --rr-cta: #111827;
+  --rr-border: #E2E8F0;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #0F172A;
+    @apply leading-relaxed;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    letter-spacing: -0.03em;
+  }
+}
+
+@layer components {
+  .rr-card {
+    @apply bg-white border border-[#E2E8F0] rounded-2xl shadow-soft;
+  }
+
+  .rr-surface {
+    @apply bg-white border border-[#E2E8F0] rounded-2xl;
+  }
+
+  .rr-input {
+    @apply w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#14B8A6] transition;
+  }
+
+  .rr-input:focus {
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.16);
+  }
+
+  .rr-btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#111827] hover:bg-slate-800 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .rr-btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white hover:bg-slate-50 px-4 py-2.5 text-sm font-semibold text-[#0F172A] transition active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .rr-btn-teal {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#00BFA6] hover:bg-[#0D9488] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .rr-btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 px-3 py-1.5 text-sm font-medium text-rose-700 transition disabled:opacity-50;
+  }
+
+  .rr-micro {
+    @apply font-mono text-[10px] font-semibold uppercase tracking-wider text-[#64748B];
+  }
+
+  /* Liquid Glass Design System */
+  .liquid-glass {
+    background: rgba(255, 255, 255, 0.68);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 8px 32px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  .liquid-glass-dark {
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .liquid-glass-pill {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .admin-mesh-canvas {
+    background-color: #F4F7FA;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(153, 246, 228, 0.30), transparent 36%),
+      radial-gradient(circle at 86% 12%, rgba(186, 230, 253, 0.32), transparent 38%),
+      radial-gradient(circle at 72% 88%, rgba(199, 210, 254, 0.22), transparent 40%);
+  }
+
+  .admin-mesh-canvas-dark {
+    background-color: #0B1120;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(0, 191, 166, 0.14), transparent 36%),
+      radial-gradient(circle at 86% 12%, rgba(14, 165, 233, 0.12), transparent 38%);
+  }
+}
+
+/* Tiptap editor & rendered rich text */
+.rr-prose {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: #334155;
+}
+.rr-prose h1 { font-size: 1.5rem; font-weight: 700; color: #0F172A; margin: 1rem 0 0.5rem; }
+.rr-prose h2 { font-size: 1.25rem; font-weight: 700; color: #0F172A; margin: 0.9rem 0 0.4rem; }
+.rr-prose h3 { font-size: 1.075rem; font-weight: 600; color: #0F172A; margin: 0.75rem 0 0.35rem; }
+.rr-prose p { margin: 0.45rem 0; }
+.rr-prose ul { list-style-type: disc; padding-left: 1.4rem; margin: 0.5rem 0; }
+.rr-prose ol { list-style-type: decimal; padding-left: 1.4rem; margin: 0.5rem 0; }
+.rr-prose blockquote { border-left: 3px solid #14B8A6; padding-left: 0.9rem; color: #475569; margin: 0.75rem 0; font-style: italic; }
+.rr-prose code { font-family: 'JetBrains Mono', monospace; background: #F1F5F9; color: #0F172A; padding: 0.15rem 0.4rem; border-radius: 0.375rem; font-size: 0.85em; }
+.rr-prose pre { background: #0B1120; color: #E2E8F0; padding: 0.9rem 1.1rem; border-radius: 0.75rem; overflow-x: auto; margin: 0.75rem 0; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; }
+.rr-prose pre code { background: transparent; color: inherit; padding: 0; }
+.rr-prose a { color: #0D9488; text-decoration: underline; }
+.rr-prose img { border-radius: 0.75rem; border: 1px solid #E2E8F0; max-width: 100%; margin: 0.75rem 0; }
+.ProseMirror:focus { outline: none; }
+.ProseMirror p.is-editor-empty:first-child::before {
+  color: #94A3B8;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.midnight-radial {
+  background: radial-gradient(circle at 50% 45%, rgba(20, 184, 166, 0.22), rgba(14, 165, 233, 0.08) 38%, rgba(11, 17, 32, 0) 68%), #0B1120;
+}
