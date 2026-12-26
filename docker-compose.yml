@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: roundrobin-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: roundrobin
+      POSTGRES_USER: rr_user
+      POSTGRES_PASSWORD: rr_password
+    ports:
+      - "5433:5432" # Host 5433 avoids conflict with convoy_postgres on 5432
+    volumes:
+      - roundrobin_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rr_user -d roundrobin"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: roundrobin-mailpit
+    restart: unless-stopped
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+volumes:
+  roundrobin_pgdata:

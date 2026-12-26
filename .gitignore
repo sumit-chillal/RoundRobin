@@ -1,0 +1,48 @@
+# Build & Dependency Artifacts
+backend/target/
+frontend/node_modules/
+frontend/dist/
+widget/node_modules/
+widget/dist/
+**/node_modules/
+**/dist/
+**/target/
+
+# Runtime Uploads & Local Data
+backend/uploads/
+uploads/
+.dev-logs/
+*.log
+*.pid
+*.h2.db
+*.mv.db
+*.trace.db
+
+# Secrets & Local Environment Files
+.env
+.env.local
+.env.production
+.env.*.local
+backend/.env
+backend/.env.*
+frontend/.env
+frontend/.env.*
+widget/.env
+widget/.env.*
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+!widget/.env.example
+
+# OS / IDE / Hosting Clutter
+.DS_Store
+**/.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+*.swp
+*.swo
