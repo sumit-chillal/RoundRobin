@@ -1,0 +1,6 @@
+{
+  "name": "roundrobin-widget",
+  "version": "0.1.0",
+  "description": "Embeddable JS loader and React component for RoundRobin Feedback",
+  "main": "widget.js"
+}
