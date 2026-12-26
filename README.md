@@ -7,6 +7,12 @@
 </p>
 
 <p align="center">
+  <a href="https://roundrobin-35aa1.web.app"><img src="https://img.shields.io/badge/Live%20App-Firebase%20Hosting-00BFA6?style=flat-square&logo=firebase" alt="Live App" /></a>
+  <a href="https://roundrobin-35aa1.web.app/live-demo"><img src="https://img.shields.io/badge/Live%20Demo-Chooser-111827?style=flat-square" alt="Live Demo" /></a>
+  <a href="https://roundrobin-wq2k.onrender.com/swagger-ui.html"><img src="https://img.shields.io/badge/Swagger%20UI-OpenAPI%203-0EA5E9?style=flat-square&logo=swagger" alt="Swagger UI" /></a>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Java-21-orange?style=flat-square&logo=openjdk" alt="Java 21" />
   <img src="https://img.shields.io/badge/Spring%20Boot-3.3.5-6DB33F?style=flat-square&logo=springboot" alt="Spring Boot 3.3.5" />
   <img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql" alt="PostgreSQL 16" />
@@ -15,6 +21,19 @@
   <img src="https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite" alt="Vite 5" />
   <img src="https://img.shields.io/badge/Tailwind%20CSS-3-06B6D4?style=flat-square&logo=tailwindcss" alt="Tailwind CSS" />
 </p>
+
+---
+
+## Live Demo
+
+| Service | URL |
+| --- | --- |
+| **Live Frontend (Firebase Hosting)** | https://roundrobin-35aa1.web.app |
+| **Live Demo Chooser** | https://roundrobin-35aa1.web.app/live-demo |
+| **Live Backend API (Render)** | https://roundrobin-wq2k.onrender.com |
+| **Swagger UI / OpenAPI Docs** | https://roundrobin-wq2k.onrender.com/swagger-ui.html |
+
+> **Note:** The free-tier Render backend sleeps after 15 minutes of inactivity, so the first API request may take ~50 seconds to wake up.
 
 ---
 
@@ -119,14 +138,16 @@ python3 -m http.server 5175 --directory demo-site
 
 ---
 
-## Production Deployment Guide
+## Production Deployment
 
-| Tier | Recommended Host | Key Settings |
+RoundRobin is deployed live across the following managed stack:
+
+| Tier | Deployed Service | Key Settings |
 | --- | --- | --- |
-| **Database** | **Neon PostgreSQL** | Copy pooled/direct JDBC URL with `?sslmode=require` into `SPRING_DATASOURCE_URL`. |
-| **Backend** | **Render** (Docker) | Deploy `backend/Dockerfile`, set secrets from `backend/.env.example`, and set `JAVA_TOOL_OPTIONS=-Xmx350m` for 512 MB free-tier instances. |
-| **Frontend** | **Firebase Hosting** | Build with `VITE_API_BASE_URL=https://<your-api>/api/v1 npm --prefix frontend run build`, publish `frontend/dist` with SPA rewrite `** → /index.html`. |
-| **Custom CNAME** | **Caddy** | Use [`Caddyfile.example`](Caddyfile.example) (`on_demand_tls` → `/api/v1/internal/verify-domain`). |
+| **Frontend** | **Firebase Hosting** (`roundrobin-35aa1`) | Live at https://roundrobin-35aa1.web.app — built with `VITE_API_BASE_URL=https://roundrobin-wq2k.onrender.com/api/v1 npm --prefix frontend run build`, serving `frontend/dist` with SPA rewrite `** → /index.html`. |
+| **Backend** | **Render** Docker Web Service (`roundrobin-wq2k`) | Live at https://roundrobin-wq2k.onrender.com — deployed from `backend/Dockerfile` with `JAVA_TOOL_OPTIONS=-Xmx350m` for 512 MB free-tier instances and env vars from `backend/.env.example`. |
+| **Database** | **Neon PostgreSQL 16** | Serverless PostgreSQL 16 connected via JDBC with `?sslmode=require` (`SPRING_DATASOURCE_URL`); schema managed automatically by Flyway (`V1`–`V4`) with Hibernate `ddl-auto: validate`. |
+| **Custom CNAME** | **Caddy** (optional) | Use [`Caddyfile.example`](Caddyfile.example) (`on_demand_tls` → `/api/v1/internal/verify-domain`). |
 
 ---
 
